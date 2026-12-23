@@ -7,8 +7,8 @@ list(APPEND FLUTTER_PLUGIN_LIST
   nsd_windows
   printing
   screen_retriever_windows
-  snap_layouts
   window_manager
+  snap_layouts
 )
 
 list(APPEND FLUTTER_FFI_PLUGIN_LIST

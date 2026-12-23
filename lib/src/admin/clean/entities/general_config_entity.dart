@@ -25,6 +25,7 @@ class GeneralConfigEntity extends Equatable {
   double pozoGalPricing;
   String plcEndpoint;
   int printQnty;
+  final String? backendVersion;
 
   GeneralConfigEntity({
     required this.waterSupply,
@@ -51,6 +52,7 @@ class GeneralConfigEntity extends Equatable {
     required this.pozoGalPricing,
     required this.plcEndpoint,
     required this.printQnty,
+    this.backendVersion,
   });
 
   factory GeneralConfigEntity.fromMap(Map<String, dynamic> map) {
@@ -79,6 +81,7 @@ class GeneralConfigEntity extends Equatable {
       pozoGalPricing: map["pozo_gal_pricing"],
       plcEndpoint: map["plc_endpoint"],
       printQnty: map["print_qnty"],
+      backendVersion: (map['backend_version'] as String?)?.trim(),
     );
   }
 
@@ -134,6 +137,7 @@ class GeneralConfigEntity extends Equatable {
       pozoGalPricing: pozoGalPricing ?? this.pozoGalPricing,
       plcEndpoint: plcEndpoint ?? this.plcEndpoint,
       printQnty: printQnty ?? this.printQnty,
+      backendVersion: backendVersion,
     );
   }
 
@@ -192,5 +196,6 @@ class GeneralConfigEntity extends Equatable {
     pozoGalPricing,
     plcEndpoint,
     printQnty,
+    backendVersion,
   ];
 }

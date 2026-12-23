@@ -30,6 +30,7 @@ void main() {
   late TitleBarController title;
   late CashRegisterController cash;
   late GeneralConfigController general;
+  late AdminFixtureClient client;
   late _AuthApi api;
   late _Navigation navigation;
 
@@ -40,7 +41,7 @@ void main() {
     preferences = AppPreferences(sharedPreferences: sharedPreferences);
     title = TitleBarController(appPreferences: preferences);
     navigation = _Navigation();
-    final client = AdminFixtureClient();
+    client = AdminFixtureClient();
     api = _AuthApi(client);
     cash = CashRegisterController(
       cashRegisterApi: CashRegisterApi(apiClient: client),
@@ -72,13 +73,16 @@ void main() {
   test('restoring a valid session opens home without refreshing', () async {
     final session = api.session;
     await storage.saveSession(session);
+    client.generalConfig['backend_version'] = '1.0.5';
+    await general.loadGeneralConfig();
+    client.generalConfig['backend_version'] = '1.0.6';
 
     final response = await auth.restoreSession();
 
     expect(response.success, isTrue);
     expect(auth.session, session);
     expect(api.refreshCalls, 0);
-    expect(general.generalConfigEntity, isNotNull);
+    expect(general.generalConfigEntity?.backendVersion, '1.0.6');
     expect(navigation.destinations.single, isA<HomeAdminView>());
     expect(auth.isLoading, isFalse);
   });

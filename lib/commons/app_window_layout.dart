@@ -3,6 +3,7 @@ import 'package:frontend_garzas/core/app/consts.dart';
 import 'package:frontend_garzas/core/services/navigation_service.dart';
 import 'package:frontend_garzas/inject_container.dart';
 import 'package:frontend_garzas/src/admin/clean/enums/enums.dart';
+import 'package:frontend_garzas/src/admin/controllers/general_config_controller.dart';
 import 'package:frontend_garzas/src/admin/navigation/admin_navigation.dart';
 import 'package:frontend_garzas/src/auth/controllers/auth_controller.dart';
 import 'package:issel_code_widgets/issel_code_widgets.dart';
@@ -28,6 +29,12 @@ class _AppWindowLayoutState extends State<AppWindowLayout> {
     final isAdmin = context.select<AuthController, bool>(
       (auth) => auth.role == AppRole.admin,
     );
+    final backendVersion = context.select<GeneralConfigController, String?>(
+      (config) => config.generalConfigEntity?.backendVersion,
+    );
+    final versionLabel = backendVersion == null || backendVersion.isEmpty
+        ? 'sin reportar'
+        : backendVersion;
     final navigation = locator<NavigationService>();
     final theme = Theme.of(context);
     final adminTheme = theme.copyWith(
@@ -108,17 +115,33 @@ class _AppWindowLayoutState extends State<AppWindowLayout> {
                                 ),
                             ],
                           ),
-                          footer: IsselButton(
-                            text: 'Cerrar sesión',
-                            height: 40,
-                            color: theme.colorScheme.error,
-                            textColor: theme.colorScheme.onError,
-                            onTap: () {
-                              final dialogContext =
-                                  navigation.navigatorKey.currentContext;
-                              if (dialogContext == null) return;
-                              requestLogout(dialogContext);
-                            },
+                          footer: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              IsselButton(
+                                text: 'Cerrar sesión',
+                                height: 40,
+                                color: theme.colorScheme.error,
+                                textColor: theme.colorScheme.onError,
+                                onTap: () {
+                                  final dialogContext =
+                                      navigation.navigatorKey.currentContext;
+                                  if (dialogContext == null) return;
+                                  requestLogout(dialogContext);
+                                },
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                'Versión: $versionLabel',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: adminTheme.textTheme.labelSmall
+                                    ?.copyWith(
+                                      color: theme.colorScheme.onSurfaceVariant,
+                                    ),
+                              ),
+                            ],
                           ),
                           onSelected: (id) {
                             if (id != state.current?.sectionId ||

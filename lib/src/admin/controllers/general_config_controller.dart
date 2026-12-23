@@ -12,9 +12,9 @@ class GeneralConfigController extends ChangeNotifier {
 
   GeneralConfigEntity? generalConfigEntity;
 
-  Future<CtrlResponse> loadGeneralConfig() async {
+  Future<CtrlResponse> loadGeneralConfig({bool forceRefresh = false}) async {
     try {
-      if (generalConfigEntity != null) {
+      if (!forceRefresh && generalConfigEntity != null) {
         WidgetsFlutterBinding.ensureInitialized().addPostFrameCallback((
           timeStamp,
         ) {

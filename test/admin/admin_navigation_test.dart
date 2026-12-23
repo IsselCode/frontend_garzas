@@ -188,6 +188,33 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  testWidgets('reports the backend version below the drawer sign-out button', (
+    tester,
+  ) async {
+    client.generalConfig['backend_version'] = '1.0.6';
+    await general.loadGeneralConfig();
+    await mount(tester);
+
+    final label = find.descendant(
+      of: find.byType(IsselNavigationPane),
+      matching: find.text('Versión: 1.0.6'),
+    );
+    expect(label, findsOneWidget);
+    expect(
+      tester.getTopLeft(label).dy,
+      greaterThan(tester.getBottomLeft(find.text('Cerrar sesión')).dy),
+    );
+    expect(
+      general.generalConfigEntity!.toMap(),
+      isNot(contains('backend_version')),
+    );
+
+    client.generalConfig.remove('backend_version');
+    await general.loadGeneralConfig(forceRefresh: true);
+    await tester.pumpAndSettle();
+    expect(find.text('Versión: sin reportar'), findsOneWidget);
+  });
+
   testWidgets(
     'admin home loads liters and horizontal summaries without fetching logs',
     (tester) async {

@@ -290,7 +290,7 @@ class AuthController extends ChangeNotifier {
     }
 
     // Cargar configuraciones del negocio
-    await generalConfigController.loadGeneralConfig();
+    await generalConfigController.loadGeneralConfig(forceRefresh: true);
 
     switch (currentSession.role) {
       case AppRole.admin:
